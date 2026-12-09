@@ -1,0 +1,73 @@
+name: Research Daily
+
+"on":
+  schedule:
+    - cron: '30 21 * * *'   # 21:30 UTC = 06:30 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: research-daily
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      IEEE_XPLORE_API_KEY: ${{ secrets.IEEE_XPLORE_API_KEY }}
+      SENDER_EMAIL: ${{ secrets.SENDER_EMAIL }}
+      SENDER_PASSWORD: ${{ secrets.SENDER_PASSWORD }}
+      RECIPIENT_EMAILS: ${{ secrets.RECIPIENT_EMAILS }}
+      # Template repo / fresh copy without secrets: skip quietly instead of failing every day.
+      CONFIGURED: ${{ secrets.GEMINI_API_KEY != '' && secrets.IEEE_XPLORE_API_KEY != '' && secrets.SENDER_EMAIL != '' && secrets.SENDER_PASSWORD != '' && secrets.RECIPIENT_EMAILS != '' }}
+
+    steps:
+      - name: Skip if secrets are not set
+        if: env.CONFIGURED != 'true'
+        run: echo "::notice::Secrets not configured yet - add the 5 secrets listed in README, then run again."
+
+      - name: Checkout repository
+        if: env.CONFIGURED == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.ref_name }}   # latest branch head, not the commit that queued this run
+
+      - name: Set up Python 3.12
+        if: env.CONFIGURED == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        if: env.CONFIGURED == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Initialize DB if first run
+        if: env.CONFIGURED == 'true'
+        run: |
+          if [ ! -f papers.db ]; then
+            echo "papers.db not found, running init..."
+            python main.py --init
+          fi
+
+      - name: Run daily digest and send email
+        if: env.CONFIGURED == 'true'
+        run: python main.py
+
+      - name: Commit database and digest
+        if: always() && env.CONFIGURED == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for p in papers.db digests; do if [ -e "$p" ]; then git add "$p"; fi; done
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: daily digest $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase && git push && exit 0
+            sleep 10
+          done
+          echo "push failed after 3 attempts" && exit 1

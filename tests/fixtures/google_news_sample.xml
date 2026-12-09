@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>Google News</title>
+<item>
+  <title>NVIDIA details 800 VDC power architecture - DCD</title>
+  <link>https://news.google.com/rss/articles/abc123</link>
+  <pubDate>Tue, 08 Dec 2026 09:00:00 GMT</pubDate>
+  <description>&lt;a href="https://x"&gt;NVIDIA&lt;/a&gt; explains 800 VDC rack power with battery backup.</description>
+  <source url="https://www.datacenterdynamics.com">DatacenterDynamics</source>
+</item>
+<item>
+  <title>Data center cooling startup raises funds</title>
+  <link>https://news.google.com/rss/articles/def456</link>
+  <pubDate>Tue, 08 Dec 2026 08:00:00 GMT</pubDate>
+  <description>Liquid cooling news.</description>
+</item>
+<item>
+  <title>Supercapacitor shelf for AI racks</title>
+  <link>https://news.google.com/rss/articles/ghi789</link>
+  <description>A capacitor backup unit for GPU power swings.</description>
+</item>
+<item>
+  <title>Old HVDC story</title>
+  <link>https://news.google.com/rss/articles/old000</link>
+  <pubDate>Sun, 01 Nov 2026 08:00:00 GMT</pubDate>
+  <description>HVDC from last month.</description>
+</item>
+</channel>
+</rss>

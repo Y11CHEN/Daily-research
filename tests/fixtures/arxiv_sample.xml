@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>arXiv Query</title>
+  <entry>
+    <id>http://arxiv.org/abs/2612.01234v2</id>
+    <published>2026-12-08T17:00:00Z</published>
+    <updated>2026-12-08T17:00:00Z</updated>
+    <title>Supercapacitor Backup for
+      800 V AI Data Centers</title>
+    <summary>We study a capacitor backup unit.
+      It smooths GPU power swings.</summary>
+    <link href="http://arxiv.org/abs/2612.01234v2" rel="alternate" type="text/html"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.00001v1</id>
+    <published>2026-11-01T10:00:00Z</published>
+    <updated>2026-11-01T10:00:00Z</updated>
+    <title>Old Paper</title>
+    <summary>Old.</summary>
+    <link href="http://arxiv.org/abs/2611.00001v1" rel="alternate" type="text/html"/>
+  </entry>
+</feed>

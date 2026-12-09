@@ -1,0 +1,12 @@
+.env
+*.db
+!papers.db
+logs/*.log
+logs/scheduler.log
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+env/
+digests/_dryrun/
