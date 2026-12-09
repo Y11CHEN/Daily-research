@@ -125,3 +125,7 @@ python -m pytest tests/ -q          # runs unit tests (all network/Gemini calls 
 - Error messages redact API keys before they are logged or displayed in digest alerts.
 - Logs record only the recipient count, never recipient email addresses.
 - Never put real email addresses in `config.py` or any other tracked file.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
